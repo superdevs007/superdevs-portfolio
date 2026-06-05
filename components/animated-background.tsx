@@ -13,104 +13,108 @@ export function AnimatedBackground() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let particles: Particle[] = [];
+    let orbs: Orb[] = [];
+    let time = 0;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
 
-    class Particle {
+    const colors = [
+      { r: 59, g: 130, b: 246 },   // Blue
+      { r: 16, g: 185, b: 129 },   // Emerald
+      { r: 139, g: 92, b: 246 },   // Violet
+      { r: 236, g: 72, b: 153 },   // Pink
+      { r: 245, g: 158, b: 11 },   // Amber
+    ];
+
+    class Orb {
       x: number;
       y: number;
+      baseX: number;
+      baseY: number;
       size: number;
-      speedX: number;
-      speedY: number;
-      opacity: number;
+      color: { r: number; g: number; b: number };
+      angle: number;
+      speed: number;
+      range: number;
       canvasWidth: number;
       canvasHeight: number;
 
       constructor(canvasWidth: number, canvasHeight: number) {
         this.canvasWidth = canvasWidth;
         this.canvasHeight = canvasHeight;
-        this.x = Math.random() * canvasWidth;
-        this.y = Math.random() * canvasHeight;
-        this.size = Math.random() * 2 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.5 + 0.1;
+        this.baseX = Math.random() * canvasWidth;
+        this.baseY = Math.random() * canvasHeight;
+        this.x = this.baseX;
+        this.y = this.baseY;
+        this.size = Math.random() * 300 + 200;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.angle = Math.random() * Math.PI * 2;
+        this.speed = Math.random() * 0.002 + 0.001;
+        this.range = Math.random() * 100 + 50;
       }
 
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x > this.canvasWidth) this.x = 0;
-        if (this.x < 0) this.x = this.canvasWidth;
-        if (this.y > this.canvasHeight) this.y = 0;
-        if (this.y < 0) this.y = this.canvasHeight;
+      update(time: number) {
+        this.x = this.baseX + Math.sin(this.angle + time * this.speed) * this.range;
+        this.y = this.baseY + Math.cos(this.angle + time * this.speed * 0.8) * this.range;
       }
 
       draw(ctx: CanvasRenderingContext2D) {
+        const gradient = ctx.createRadialGradient(
+          this.x,
+          this.y,
+          0,
+          this.x,
+          this.y,
+          this.size
+        );
+        gradient.addColorStop(0, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, 0.15)`);
+        gradient.addColorStop(0.5, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, 0.05)`);
+        gradient.addColorStop(1, `rgba(${this.color.r}, ${this.color.g}, ${this.color.b}, 0)`);
+
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 0, 0, ${this.opacity})`;
+        ctx.fillStyle = gradient;
         ctx.fill();
       }
     }
 
-    const initParticles = () => {
-      particles = [];
-      const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle(canvas.width, canvas.height));
-      }
-    };
-
-    const connectParticles = () => {
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 150) {
-            const opacity = (1 - distance / 150) * 0.15;
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(0, 0, 0, ${opacity})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
+    const initOrbs = () => {
+      orbs = [];
+      const orbCount = Math.max(5, Math.floor((canvas.width * canvas.height) / 200000));
+      for (let i = 0; i < orbCount; i++) {
+        orbs.push(new Orb(canvas.width, canvas.height));
       }
     };
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      time++;
 
-      particles.forEach((particle) => {
-        particle.update();
-        particle.draw(ctx);
+      orbs.forEach((orb) => {
+        orb.update(time);
+        orb.draw(ctx);
       });
 
-      connectParticles();
       animationFrameId = requestAnimationFrame(animate);
     };
 
     resizeCanvas();
-    initParticles();
+    initOrbs();
     animate();
 
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       resizeCanvas();
-      initParticles();
-    });
+      initOrbs();
+    };
+
+    window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
