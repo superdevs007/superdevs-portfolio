@@ -15,10 +15,10 @@ const footerLinks = {
     { label: "Contact", href: "#contact" },
   ],
   social: [
-    { label: "Twitter", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "GitHub", href: "#" },
-    { label: "Dribbble", href: "#" },
+    { label: "Twitter", href: "https://twitter.com/superdevs" },
+    { label: "LinkedIn", href: "https://linkedin.com/company/superdevs" },
+    { label: "GitHub", href: "https://github.com/superdevs" },
+    { label: "Dribbble", href: "https://dribbble.com/superdevs" },
   ],
 }
 
@@ -70,9 +70,14 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.social.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <a 
+                    href={link.href} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
