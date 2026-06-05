@@ -10,8 +10,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'SuperDevs | Web Development & AI Solutions',
+  description: 'SuperDevs is a software development company specializing in cutting-edge website development and AI solutions. Transform your ideas into powerful digital experiences.',
   generator: 'v0.app',
   icons: {
     icon: [
