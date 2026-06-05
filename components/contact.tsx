@@ -1,8 +1,42 @@
+"use client"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Mail, MapPin, Phone } from "lucide-react"
+import { toast } from "sonner"
 
 export function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+
+    const formData = new FormData(e.currentTarget)
+    const name = formData.get("name") as string
+    const email = formData.get("email") as string
+    const subject = formData.get("subject") as string
+    const message = formData.get("message") as string
+
+    if (!name || !email || !message) {
+      toast.error("Please fill in all required fields")
+      setIsSubmitting(false)
+      return
+    }
+
+    // Simulate form submission
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    toast.success("Message sent successfully!", {
+      description: "We'll get back to you as soon as possible.",
+    })
+
+    // Reset form
+    e.currentTarget.reset()
+    setIsSubmitting(false)
+  }
+
   return (
     <section id="contact" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -23,7 +57,9 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-muted-foreground">hello@superdevs.com</p>
+                  <a href="mailto:hello@superdevs.com" className="text-muted-foreground hover:text-primary transition-colors">
+                    hello@superdevs.com
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -32,7 +68,9 @@ export function Contact() {
                 </div>
                 <div>
                   <h3 className="font-semibold">Phone</h3>
-                  <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                  <a href="tel:+15551234567" className="text-muted-foreground hover:text-primary transition-colors">
+                    +1 (555) 123-4567
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -49,27 +87,31 @@ export function Contact() {
 
           <Card className="border-0 shadow-lg">
             <CardContent className="p-8">
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      Name
+                      Name <span className="text-destructive">*</span>
                     </label>
                     <input
                       type="text"
                       id="name"
+                      name="name"
                       placeholder="Your name"
+                      required
                       className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      Email
+                      Email <span className="text-destructive">*</span>
                     </label>
                     <input
                       type="email"
                       id="email"
+                      name="email"
                       placeholder="you@example.com"
+                      required
                       className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                     />
                   </div>
@@ -81,23 +123,26 @@ export function Contact() {
                   <input
                     type="text"
                     id="subject"
+                    name="subject"
                     placeholder="Project inquiry"
                     className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
                   />
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Message
+                    Message <span className="text-destructive">*</span>
                   </label>
                   <textarea
                     id="message"
+                    name="message"
                     rows={5}
                     placeholder="Tell us about your project..."
+                    required
                     className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full">
-                  Send Message
+                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
