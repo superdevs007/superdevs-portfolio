@@ -23,12 +23,14 @@ export function Hero() {
           </p>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="text-base px-8">
-              Start Your Project
-              <ArrowRight className="ml-2 w-4 h-4" />
+            <Button size="lg" className="text-base px-8" asChild>
+              <a href="#contact">
+                Start Your Project
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </a>
             </Button>
-            <Button size="lg" variant="outline" className="text-base px-8">
-              View Our Work
+            <Button size="lg" variant="outline" className="text-base px-8" asChild>
+              <a href="#work">View Our Work</a>
             </Button>
           </div>
 
