@@ -127,4 +127,7 @@
   html {
     @apply font-sans scroll-smooth;
   }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }

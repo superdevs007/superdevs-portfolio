@@ -3,10 +3,10 @@ import { Separator } from "@/components/ui/separator"
 
 const footerLinks = {
   services: [
-    { label: "Web Development", href: "#" },
-    { label: "AI Integration", href: "#" },
-    { label: "UI/UX Design", href: "#" },
-    { label: "Consulting", href: "#" },
+    { label: "Web Development", href: "#services" },
+    { label: "AI Integration", href: "#services" },
+    { label: "UI/UX Design", href: "#services" },
+    { label: "Consulting", href: "#services" },
   ],
   company: [
     { label: "About", href: "#about" },
