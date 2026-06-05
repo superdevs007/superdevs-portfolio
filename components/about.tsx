@@ -5,21 +5,25 @@ const team = [
     name: "Alex Chen",
     role: "Founder & CEO",
     bio: "10+ years leading engineering teams at top tech companies.",
+    image: "/team-alex.png",
   },
   {
     name: "Sarah Miller",
     role: "Lead Developer",
     bio: "Full-stack expert specializing in React and Node.js ecosystems.",
+    image: "/team-sarah.png",
   },
   {
     name: "James Wilson",
     role: "AI Engineer",
     bio: "Machine learning specialist with a focus on NLP and computer vision.",
+    image: "/team-james.png",
   },
   {
     name: "Emily Taylor",
     role: "Design Director",
     bio: "Award-winning designer passionate about user-centered solutions.",
+    image: "/team-emily.png",
   },
 ]
 
@@ -68,7 +72,11 @@ export function About() {
             <div className="grid sm:grid-cols-2 gap-6">
               {team.map((member) => (
                 <div key={member.name} className="bg-background rounded-xl p-5 shadow-sm">
-                  <div className="w-12 h-12 bg-muted rounded-full mb-4" />
+                  <img 
+                    src={member.image} 
+                    alt={member.name}
+                    className="w-16 h-16 rounded-full mb-4 object-cover"
+                  />
                   <h4 className="font-semibold">{member.name}</h4>
                   <p className="text-sm text-muted-foreground">{member.role}</p>
                   <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{member.bio}</p>

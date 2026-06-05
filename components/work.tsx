@@ -6,25 +6,25 @@ const projects = [
     title: "E-Commerce Platform",
     description: "A full-featured online store with AI-powered product recommendations and seamless checkout experience.",
     tags: ["Next.js", "AI", "Stripe"],
-    image: "/project-1.jpg",
+    image: "/project-1.png",
   },
   {
     title: "Healthcare Dashboard",
     description: "Real-time patient monitoring system with predictive analytics and intuitive data visualization.",
     tags: ["React", "ML", "AWS"],
-    image: "/project-2.jpg",
+    image: "/project-2.png",
   },
   {
     title: "FinTech Mobile App",
     description: "Cross-platform financial management app with AI-driven insights and secure transactions.",
     tags: ["React Native", "AI", "Security"],
-    image: "/project-3.jpg",
+    image: "/project-3.png",
   },
   {
     title: "SaaS Analytics Tool",
     description: "Comprehensive analytics platform with custom reporting and automated data processing.",
     tags: ["TypeScript", "Python", "Data"],
-    image: "/project-4.jpg",
+    image: "/project-4.png",
   },
 ]
 
@@ -49,7 +49,11 @@ export function Work() {
               className="group relative bg-muted rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer"
             >
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent z-10" />
-              <div className="absolute inset-0 bg-muted" />
+              <img 
+                src={project.image} 
+                alt={project.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               
               <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
                 <div className="flex items-start justify-between gap-4">
