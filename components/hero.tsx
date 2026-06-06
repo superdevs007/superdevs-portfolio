@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Sparkles } from "lucide-react"
+import { getStats } from "@/lib/stats"
 
 export function Hero() {
+  const stats = getStats()
+
   return (
     <section className="min-h-screen flex items-center justify-center pt-16">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24">
@@ -44,12 +47,7 @@ export function Hero() {
           </div>
 
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {[
-              { value: "150+", label: "Projects Delivered" },
-              { value: "50+", label: "Happy Clients" },
-              { value: "8+", label: "Years Experience" },
-              { value: "99%", label: "Client Satisfaction" },
-            ].map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label}>
                 <div className="text-3xl md:text-4xl font-bold">{stat.value}</div>
                 <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
