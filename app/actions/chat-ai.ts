@@ -47,7 +47,7 @@ Keep responses concise (2-3 sentences typically), friendly, and focused on helpi
 export async function chatWithAI(messages: { role: "user" | "assistant"; content: string }[]) {
   try {
     const response = await groq.chat.completions.create({
-      model: "mixtral-8x7b-32768",
+      model: "llama-3.1-8b-instant",
       messages: [
         {
           role: "system",
