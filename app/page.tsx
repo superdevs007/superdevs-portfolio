@@ -1,3 +1,4 @@
+import { Process } from "@/components/process"
 import { Team } from "@/components/team"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
@@ -20,7 +21,8 @@ export default function Page() {
         <Work />
         <About />
         <Team />
-      <Contact />
+        <Process />
+        <Contact />
       </main>
       <Footer />
       <AIChatBot />
