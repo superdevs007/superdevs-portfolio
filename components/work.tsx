@@ -3,26 +3,26 @@ import { ArrowUpRight } from "lucide-react"
 
 const projects = [
   {
-    title: "E-Commerce Platform",
-    description: "A full-featured online store with AI-powered product recommendations and seamless checkout experience.",
+    title: "SaaS Platforms",
+    description: "Scalable subscription-based software systems with modern dashboards, authentication, analytics, and automation.",
     tags: ["Next.js", "AI", "Stripe"],
     image: "/project-1.png",
   },
   {
-    title: "Healthcare Dashboard",
-    description: "Real-time patient monitoring system with predictive analytics and intuitive data visualization.",
+    title: "AI-Powered Applications",
+    description: "Intelligent products powered by OpenAI integrations, LLM workflows, and automation pipelines.",
     tags: ["React", "ML", "AWS"],
     image: "/project-2.png",
   },
   {
-    title: "FinTech Mobile App",
-    description: "Cross-platform financial management app with AI-driven insights and secure transactions.",
+    title: "Startup MVPs",
+    description: "Fast, lean MVP development focused on validation, scalability, and rapid iteration.",
     tags: ["React Native", "AI", "Security"],
     image: "/project-3.png",
   },
   {
-    title: "SaaS Analytics Tool",
-    description: "Comprehensive analytics platform with custom reporting and automated data processing.",
+    title: "Business Automation Systems",
+    description: "Custom tools that streamline workflows, improve efficiency, and automate repetitive operations.",
     tags: ["TypeScript", "Python", "Data"],
     image: "/project-4.png",
   },
@@ -34,11 +34,10 @@ export function Work() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Featured Work
+            Featured Projects
           </h2>
           <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            A selection of projects that showcase our expertise in web development 
-            and AI integration.
+            A selection of product categories and software systems we specialize in building for startups and growing businesses.
           </p>
         </div>
 

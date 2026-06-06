@@ -37,11 +37,10 @@ export function Contact() {
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Let&apos;s Work Together
+              Let’s Build Something Great
             </h2>
             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              Ready to start your next project? Get in touch and let&apos;s discuss how 
-              we can help bring your vision to life.
+              Whether you're launching a startup, scaling a SaaS platform, or integrating AI into your business, SuperDevs helps transform ideas into polished digital products.
             </p>
 
             <div className="mt-10 space-y-6">

@@ -1,3 +1,4 @@
+import { Team } from "@/components/team"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Services } from "@/components/services"
@@ -18,7 +19,8 @@ export default function Page() {
         <Services />
         <Work />
         <About />
-        <Contact />
+        <Team />
+      <Contact />
       </main>
       <Footer />
       <AIChatBot />

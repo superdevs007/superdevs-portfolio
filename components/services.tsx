@@ -1,62 +1,73 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { Globe, Brain, Smartphone, Palette, Zap, Shield } from "lucide-react"
+import { Globe, Brain, Palette, Layers, ShieldCheck, Cpu } from "lucide-react"
 
 const services = [
   {
     icon: Globe,
-    title: "Web Development",
-    description: "Custom websites built with modern technologies like Next.js, React, and TypeScript for optimal performance.",
+    title: "Frontend Development",
+    description: "Modern web applications using Next.js, React, TypeScript, and Tailwind CSS.",
   },
   {
     icon: Brain,
-    title: "AI Integration",
-    description: "Leverage the power of artificial intelligence to automate processes and enhance user experiences.",
+    title: "Backend & Infrastructure",
+    description: "Scalable APIs, databases, authentication systems, and cloud infrastructure.",
   },
   {
-    icon: Smartphone,
-    title: "Responsive Design",
-    description: "Pixel-perfect designs that look stunning on every device, from mobile phones to large displays.",
+    icon: Cpu,
+    title: "AI & Automation",
+    description: "OpenAI integrations, automation pipelines, and AI-powered workflows.",
   },
   {
     icon: Palette,
     title: "UI/UX Design",
-    description: "User-centered design that combines aesthetics with functionality for intuitive interfaces.",
+    description: "Clean, conversion-focused interfaces designed for modern products.",
   },
   {
-    icon: Zap,
-    title: "Performance Optimization",
-    description: "Lightning-fast load times and smooth interactions to keep your users engaged.",
+    icon: Layers,
+    title: "Scalable Architecture",
+    description: "Maintainable systems designed for growth, performance, and reliability.",
   },
   {
-    icon: Shield,
-    title: "Security & Reliability",
-    description: "Enterprise-grade security practices to protect your data and ensure 99.9% uptime.",
+    icon: ShieldCheck,
+    title: "Quality-Focused Engineering",
+    description: "Production-ready workflows with testing and optimized development standards.",
   },
 ]
 
 export function Services() {
   return (
-    <section id="services" className="py-16 md:py-24 bg-muted/30">
+    <section id="services" className="py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Our Services
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <p className="text-primary font-semibold text-sm uppercase tracking-wider">
+            Our Core Services
+          </p>
+
+          <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
+            We Build Modern Digital Products
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground text-pretty">
-            End-to-end solutions tailored to your business needs. We combine technical 
-            expertise with creative vision to deliver exceptional results.
+
+          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+            Fast, scalable, and production-ready software solutions for startups and growing businesses.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
-            <Card key={service.title} className="border-0 shadow-sm hover:shadow-md transition-shadow">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 bg-foreground rounded-xl flex items-center justify-center mb-4">
-                  <service.icon className="w-6 h-6 text-background" />
+            <Card
+              key={service.title}
+              className="border border-border/50 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white"
+            >
+              <CardContent className="p-8">
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
+                  <service.icon className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+
+                <h3 className="text-xl font-bold mb-3">{service.title}</h3>
+
+                <p className="text-muted-foreground leading-relaxed">
+                  {service.description}
+                </p>
               </CardContent>
             </Card>
           ))}

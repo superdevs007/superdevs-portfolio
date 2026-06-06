@@ -35,7 +35,7 @@ export function Footer() {
               <span className="font-semibold text-lg">SuperDevs</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Building the future of web with cutting-edge technology and AI innovation.
+              Building the future with cutting-edge technology and AI innovation.
             </p>
           </div>
 
