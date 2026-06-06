@@ -39,9 +39,7 @@ export function Header() {
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <Button asChild>
-              <a href="#contact">Get in Touch</a>
-            </Button>
+            <Button nativeButton={false} render={<a href="#contact">Get in Touch</a>} />
           </div>
 
           <button
@@ -67,9 +65,15 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <Button className="mt-2" asChild>
-              <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Get in Touch</a>
-            </Button>
+            <Button
+              className="mt-2"
+              nativeButton={false}
+              render={
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Get in Touch
+                </a>
+              }
+            />
           </nav>
         </div>
       )}

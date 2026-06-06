@@ -1,39 +1,33 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { toast } from "sonner"
+import { sendContactEmail } from "@/app/actions/send-contact"
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
 
     const formData = new FormData(e.currentTarget)
-    const name = formData.get("name") as string
-    const email = formData.get("email") as string
-    const subject = formData.get("subject") as string
-    const message = formData.get("message") as string
 
-    if (!name || !email || !message) {
-      toast.error("Please fill in all required fields")
-      setIsSubmitting(false)
-      return
+    const result = await sendContactEmail({ success: false, message: "" }, formData)
+
+    if (result.success) {
+      toast.success("Message sent successfully!", {
+        description: result.message,
+      })
+      formRef.current?.reset()
+    } else {
+      toast.error(result.message || "Something went wrong")
     }
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-
-    toast.success("Message sent successfully!", {
-      description: "We'll get back to you as soon as possible.",
-    })
-
-    // Reset form
-    e.currentTarget.reset()
     setIsSubmitting(false)
   }
 
@@ -87,7 +81,7 @@ export function Contact() {
 
           <Card className="border-0 shadow-lg">
             <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">

@@ -23,15 +23,24 @@ export function Hero() {
           </p>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="text-base px-8" asChild>
-              <a href="#contact">
-                Start Your Project
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="text-base px-8" asChild>
-              <a href="#work">View Our Work</a>
-            </Button>
+            <Button
+              size="lg"
+              nativeButton={false}
+              className="text-base px-8 transition-transform duration-300 hover:scale-[1.03]"
+              render={
+                <a href="#contact" className="inline-flex items-center whitespace-nowrap">
+                  Start Your Project
+                  <ArrowRight className="ml-2 w-4 h-4 shrink-0" />
+                </a>
+              }
+            />
+            <Button
+              size="lg"
+              variant="outline"
+              nativeButton={false}
+              className="text-base px-8 transition-transform duration-300 hover:scale-[1.03]"
+              render={<a href="#work">View Our Work</a>}
+            />
           </div>
 
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
