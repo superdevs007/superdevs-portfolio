@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { MessageCircle, X, Send, Loader } from "lucide-react"
+import { MessageCircle, X, Send, Loader } from "@/components/icons"
 import { Button } from "@/components/ui/button"
 import { chatWithAI } from "@/app/actions/chat-ai"
 

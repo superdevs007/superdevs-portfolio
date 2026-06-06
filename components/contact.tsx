@@ -3,7 +3,7 @@
 import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone } from "@/components/icons"
 import { toast } from "sonner"
 import { sendContactEmail } from "@/app/actions/send-contact"
 
@@ -32,7 +32,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-16 md:py-24">
+    <section id="contact" className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
@@ -45,29 +45,29 @@ export function Contact() {
 
             <div className="mt-10 space-y-6">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <a href="mailto:hello@superdevs.com" className="text-muted-foreground hover:text-primary transition-colors">
+                  <a href="mailto:hello@superdevs.com" className="text-muted-foreground hover:text-blue-600 transition-colors">
                     hello@superdevs.com
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-semibold">Phone</h3>
-                  <a href="tel:+15551234567" className="text-muted-foreground hover:text-primary transition-colors">
+                  <a href="tel:+15551234567" className="text-muted-foreground hover:text-blue-600 transition-colors">
                     +1 (555) 123-4567
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -78,7 +78,7 @@ export function Contact() {
             </div>
           </div>
 
-          <Card className="border-0 shadow-lg">
+          <Card className="border border-blue-100 shadow-lg rounded-3xl">
             <CardContent className="p-8">
               <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -134,7 +134,7 @@ export function Contact() {
                     className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                <Button type="submit" size="lg" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isSubmitting}>
                   {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>

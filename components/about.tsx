@@ -1,10 +1,10 @@
 export function About() {
   return (
-    <section id="about" className="py-24 bg-muted/30">
+    <section id="about" className="py-24 bg-blue-50/40">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
-            <p className="text-primary font-semibold text-sm uppercase tracking-wider">
+            <p className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
               About SuperDevs
             </p>
 
@@ -24,7 +24,7 @@ export function About() {
           </div>
 
           <div className="grid gap-6">
-            <div className="rounded-3xl border bg-white p-8 shadow-sm">
+            <div className="rounded-3xl border border-blue-100 bg-white/90 p-8 shadow-sm">
               <h3 className="text-2xl font-bold mb-4">Our Mission</h3>
               <p className="text-muted-foreground leading-relaxed">
                 To help startups and founders launch high-quality software products using
@@ -32,7 +32,7 @@ export function About() {
               </p>
             </div>
 
-            <div className="rounded-3xl border bg-white p-8 shadow-sm">
+            <div className="rounded-3xl border border-blue-100 bg-white/90 p-8 shadow-sm">
               <h3 className="text-2xl font-bold mb-4">Our Vision</h3>
               <p className="text-muted-foreground leading-relaxed">
                 To build a modern software studio where lean teams and intelligent systems
