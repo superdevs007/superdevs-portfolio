@@ -6,6 +6,7 @@ import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
 import { AnimatedBackground } from "@/components/animated-background"
+import { AIChatBot } from "@/components/ai-chatbot"
 
 export default function Page() {
   return (
@@ -20,6 +21,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <AIChatBot />
     </>
   )
 }
