@@ -24,36 +24,12 @@ const team = [
     role: "Design Director",
     bio: "Award-winning designer passionate about user-centered solutions.",
     image: "/team-emily.png",
-  },
-  {
-    name: "Michael Rodriguez",
-    role: "Backend Developer",
-    bio: "Database architect with expertise in scalable cloud infrastructure.",
-    image: "/team-michael.png",
-  },
-  {
-    name: "Lisa Chang",
-    role: "Product Manager",
-    bio: "Strategic thinker bridging business goals with technical execution.",
-    image: "/team-lisa.png",
-  },
-  {
-    name: "David Thompson",
-    role: "DevOps Engineer",
-    bio: "CI/CD specialist ensuring seamless deployments and system reliability.",
-    image: "/team-david.png",
-  },
-  {
-    name: "Nina Johnson",
-    role: "QA Engineer",
-    bio: "Quality advocate with a keen eye for detail and automation expertise.",
-    image: "/team-nina.png",
-  },
+  }
 ]
 
 export function About() {
   return (
-    <section id="about" className="py-24 md:py-32 bg-muted/30">
+    <section id="about" className="py-16 md:py-24 bg-muted/30">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Group Photo */}
         <div className="mb-16">
@@ -124,7 +100,7 @@ export function About() {
                   <div className="min-w-0">
                     <h4 className="font-semibold text-sm">{member.name}</h4>
                     <p className="text-xs text-primary font-medium">{member.role}</p>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{member.bio}</p>
+                    <p className="text-base text-muted-foreground mt-1 leading-relaxed">{member.bio}</p>
                   </div>
                 </div>
               ))}
