@@ -1,9 +1,9 @@
 "use server"
 
-import OpenAI from "openai"
+import Groq from "groq-sdk"
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY,
 })
 
 const SYSTEM_PROMPT = `You are a helpful and friendly AI assistant for SuperDevs, a web development and AI solutions company. 
@@ -46,8 +46,8 @@ Keep responses concise (2-3 sentences typically), friendly, and focused on helpi
 
 export async function chatWithAI(messages: { role: "user" | "assistant"; content: string }[]) {
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+    const response = await groq.chat.completions.create({
+      model: "mixtral-8x7b-32768",
       messages: [
         {
           role: "system",
@@ -62,7 +62,7 @@ export async function chatWithAI(messages: { role: "user" | "assistant"; content
     const content = response.choices[0]?.message?.content
 
     if (!content) {
-      throw new Error("No response from OpenAI")
+      throw new Error("No response from Groq")
     }
 
     return {
@@ -70,7 +70,7 @@ export async function chatWithAI(messages: { role: "user" | "assistant"; content
       message: content,
     }
   } catch (error) {
-    console.error("OpenAI API Error:", error)
+    console.error("Groq API Error:", error)
     return {
       success: false,
       message: "Sorry, I encountered an error. Please try again or contact us directly at hello@superdevs.com",
