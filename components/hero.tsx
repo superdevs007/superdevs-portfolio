@@ -23,7 +23,7 @@ const features = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden min-h-screen flex items-center justify-center pt-20">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.16),transparent_40%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.1),transparent_40%)]" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
